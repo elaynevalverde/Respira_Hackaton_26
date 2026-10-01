@@ -1,6 +1,6 @@
 # Reto 4: Fibrosis Pulmonar - Prediciendo la fibrosis antes de que sea irreversible
-**Team Name:** 
-**Team Members:** David Lázaro, Jan Jardi, Pei ZiPeng, Elayne Valverde
+**Team Name:** yukiyuk
+**Team Members:** David Lázaro, Jan Jardi, ZhiPeng Pei, Elayne Valverde
 
 ## Descripción del Proyecto
 El objetivo principal de este proyecto es identificar una **firma molecular sencilla** basada en proteómica que permita detectar a los pacientes con anomalías pulmonares intersticiales (ILA) en riesgo de progresar hacia la fibrosis pulmonar idiopática (FPI).
