@@ -1,0 +1,24 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+
+# RStudio
+*.Rproj
+
+# Datos temporales
+*.tmp
+*.temp
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos de entorno / secretos
+.env
+.env.*
+!.env.example
+
+# Resultados temporales
+*.log
