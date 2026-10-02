@@ -1,8 +1,5 @@
 # ============================================================
-# CONTROL DE CALIDAD - RESPIRA HACKATHON 2026
-# Biomarcadores de progresión en fibrosis pulmonar
-# ============================================================
-
+# CONTROL DE CALIDAD
 # ------------------------------------------------------------
 # 1. Cargar datos
 # ------------------------------------------------------------
@@ -16,7 +13,7 @@ datos <- read.delim(
 )
 
 cat("============================================\n")
-cat("CONTROL DE CALIDAD - RESPIRA HACKATHON 2026\n")
+cat("CONTROL DE CALIDAD\n")
 cat("============================================\n\n")
 
 
@@ -24,7 +21,7 @@ cat("============================================\n\n")
 # 2. Comprobación general del dataset
 # ------------------------------------------------------------
 
-cat(">>> 2. ESTRUCTURA DEL DATASET\n\n")
+cat(">>> 1. ESTRUCTURA DEL DATASET\n\n")
 
 cat("Número de pacientes:", nrow(datos), "\n")
 cat("Número total de variables:", ncol(datos), "\n")
@@ -56,7 +53,7 @@ cat("\nNúmero de proteínas:", ncol(proteinas), "\n")
 # ------------------------------------------------------------
 
 cat("\n============================================\n")
-cat(">>> 4. VALORES AUSENTES - VARIABLES CLÍNICAS\n")
+cat(">>> 2. VALORES AUSENTES - VARIABLES CLINICAS\n")
 cat("============================================\n\n")
 
 variables_clinicas <- setdiff(
@@ -86,46 +83,40 @@ print(tabla_na_clinicas)
 # IMPORTANTE:
 # El criterio del 20% se utiliza aquí para DESCRIBIR
 # la calidad de los pacientes.
-#
-# No eliminamos automáticamente pacientes porque el
-# criterio de exclusión del proyecto se aplica a proteínas.
 
 cat("\n============================================\n")
-cat(">>> 5. VALORES AUSENTES - PACIENTES\n")
+cat(">>> 3. VALORES AUSENTES - PACIENTES\n")
 cat("============================================\n\n")
 
 na_por_paciente <- rowSums(is.na(proteinas))
+porcentaje_na_por_paciente <- (na_por_paciente / ncol(proteinas)) * 100
 
-porcentaje_na_por_paciente <- (
-  na_por_paciente / ncol(proteinas)
-) * 100
+cat("Mínimo % de NA entre pacientes:", round(min(porcentaje_na_por_paciente), 2), "%\n")
+cat("Máximo % de NA entre pacientes:", round(max(porcentaje_na_por_paciente), 2), "%\n")
+cat("Media % de NA entre pacientes:", round(mean(porcentaje_na_por_paciente), 2), "%\n")
+cat("Mediana % de NA entre pacientes:", round(median(porcentaje_na_por_paciente), 2), "%\n")
 
+# Criterio de exclusión de pacientes
+umbral_na_pacientes <- 20
+pacientes_invalidos <- which(porcentaje_na_por_paciente >= umbral_na_pacientes)
+pacientes_validos   <- which(porcentaje_na_por_paciente < umbral_na_pacientes)
 
-cat("Mínimo de proteínas ausentes por paciente:",
-    min(na_por_paciente), "\n")
+cat("\n--------------------------------------------\n")
+cat("Criterio de exclusión de pacientes:\n")
+cat(">= ", umbral_na_pacientes, "% de valores ausentes\n", sep = "")
+cat("--------------------------------------------\n\n")
 
-cat("Máximo de proteínas ausentes por paciente:",
-    max(na_por_paciente), "\n")
-
-cat("Media de proteínas ausentes por paciente:",
-    round(mean(na_por_paciente), 2), "\n")
-
-cat("Mediana de proteínas ausentes por paciente:",
-    median(na_por_paciente), "\n")
-
-cat("\nPacientes con >=20% de proteínas ausentes:",
-    sum(porcentaje_na_por_paciente >= 20), "\n")
-
-cat("Pacientes con <20% de proteínas ausentes:",
-    sum(porcentaje_na_por_paciente < 20), "\n")
+cat("Pacientes totales:", nrow(datos), "\n")
+cat("Pacientes válidos:", length(pacientes_validos), "\n")
+cat("Pacientes excluidos:", length(pacientes_invalidos), "\n")
 
 
 # ------------------------------------------------------------
-# 6. QC DE PROTEÍNAS
+# 6. QC DE PROTEINAS
 # ------------------------------------------------------------
 
 cat("\n============================================\n")
-cat(">>> 6. VALORES AUSENTES - PROTEÍNAS\n")
+cat(">>> 4. VALORES AUSENTES - PROTEINAS\n")
 cat("============================================\n\n")
 
 # Número de NA por proteína
@@ -188,7 +179,7 @@ cat("Proteínas excluidas:",
 # ------------------------------------------------------------
 
 cat("\n============================================\n")
-cat(">>> 9. PROTEÍNAS CON MAYOR MISSINGNESS\n")
+cat(">>> 5. PROTEINAS CON MAYOR MISSINGNESS\n")
 cat("============================================\n\n")
 
 top_na <- data.frame(
@@ -221,7 +212,7 @@ porcentaje_na_global <- (
 ) * 100
 
 cat("\n============================================\n")
-cat(">>> 10. MISSINGNESS GLOBAL\n")
+cat(">>> 6. MISSINGNESS GLOBAL\n")
 cat("============================================\n\n")
 
 cat("Total de mediciones proteómicas:",
@@ -253,7 +244,7 @@ datos_proteomica_qc <- datos[, c(
 # ------------------------------------------------------------
 
 cat("\n============================================\n")
-cat(">>> 12. RESULTADO FINAL DEL CONTROL DE CALIDAD\n")
+cat(">>> 7. RESULTADO FINAL DEL CONTROL DE CALIDAD\n")
 cat("============================================\n\n")
 
 cat("Pacientes conservados:",
