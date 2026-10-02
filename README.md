@@ -1,4 +1,4 @@
-# Reto 4: Fibrosis Pulmonar - Prediciendo la fibrosis antes de que sea irreversible
+# Respira Hackathon 2026 — Biomarcadores de progresión en fibrosis pulmonar
 **Team Name:** yukiyuk  
 **Team Members:** David Lázaro, Jan Jardi, ZhiPeng Pei, Elayne Valverde
 
