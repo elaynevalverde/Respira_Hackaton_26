@@ -23,7 +23,7 @@ Comparación con variables clínicas
 ```
 
 ## Flujo Completo del Proyecto
-
+```text
                     DATASET
                        │
                        ▼
@@ -72,6 +72,7 @@ Comparación con variables clínicas
                                  │
                                  ▼
                              AUC = 0,959
+```
 
 ## Estructura del Repositorio
 
