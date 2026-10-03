@@ -20,6 +20,7 @@ Estabilidad de la firma
 Evaluación en cohorte reservada
         ↓
 Comparación con variables clínicas
+```
 
 ## Flujo Completo del Proyecto
 
