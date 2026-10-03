@@ -90,14 +90,6 @@ footer{margin-top:30px;color:var(--mut);font:.8rem system-ui,sans-serif}
 </div></div>
 
 <div class="step" data-n="4"><div class="card">
-<span class="tag">Cribado</span>
-<h3>Asociaciones ajustadas por edad, sexo y tabaco</h3>
-<p>Cinco proteínas con FDR &lt; 0,05:</p>
-<div class="chips"><span class="chip" style="background:var(--mut)">SFTPB</span><span class="chip" style="background:var(--mut)">GDF15</span><span class="chip" style="background:var(--mut)">VCAM1</span><span class="chip" style="background:var(--mut)">AREG</span><span class="chip" style="background:var(--mut)">SFTPD</span></div>
-<p>Cribado descriptivo: una proteína no significativa por sí sola puede aportar en combinación.</p>
-</div></div>
-
-<div class="step" data-n="5"><div class="card">
 <span class="tag">Modelado</span>
 <h3>Elastic net</h3>
 <p>AUC en validación cruzada según alpha:</p>
@@ -110,7 +102,7 @@ footer{margin-top:30px;color:var(--mut);font:.8rem system-ui,sans-serif}
 <p>Con α = 0,25 se retuvieron <b>14 proteínas</b>; AUC en evaluación reservada <b>0,866</b>.</p>
 </div></div>
 
-<div class="step" data-n="6"><div class="card">
+<div class="step" data-n="5"><div class="card">
 <span class="tag">Estabilidad</span>
 <h3>50 remuestreos → firma candidata</h3>
 <p>Cinco proteínas seleccionadas en 50/50 remuestreos (100 %):</p>
@@ -118,7 +110,7 @@ footer{margin-top:30px;color:var(--mut);font:.8rem system-ui,sans-serif}
 <p>La firma simple de 5 proteínas alcanza AUC <b>0,793</b> en los 130 reservados: la firma realista, cinco y no catorce.</p>
 </div></div>
 
-<div class="step" data-n="7"><div class="card">
+<div class="step" data-n="6"><div class="card">
 <span class="tag">Valor añadido</span>
 <h3>¿Aporta algo sobre la clínica basal?</h3>
 <div class="bars">
@@ -129,7 +121,7 @@ footer{margin-top:30px;color:var(--mut);font:.8rem system-ui,sans-serif}
 <p>ΔAUC = <b>0,019</b> (IC 95 % bootstrap 0,002–0,039); mejora positiva en el 98,4 % de los remuestreos.</p>
 </div></div>
 
-<div class="step sec" data-n="8"><div class="card">
+<div class="step sec" data-n="7"><div class="card">
 <span class="tag">Análisis complementario</span>
 <h3>Empeoramiento funcional (FVC y DLCO)</h3>
 <p><b>Definición:</b> ΔFVC ≤ −5 <i>o</i> ΔDLCO ≤ −10. ΔFVC usa la última FVC disponible (visita 3, o visita 2 en 166 pacientes); ΔDLCO = DLCO v2 − basal. ΔFVC se verificó contra las mediciones originales en los 1.000 pacientes.</p>
@@ -143,19 +135,7 @@ footer{margin-top:30px;color:var(--mut);font:.8rem system-ui,sans-serif}
 <p>Con la etiqueta funcional, LASSO sobre 2.944 proteínas seleccionó 8 (LINC375P, FGA299A, KIAA1551, PTX3, GDF15, WFDC2, SFTPB, VCAM1) con AUC de 0,607 reservada (CV 0,657). La clínica basal logra 0,755 y al añadir proteínas no se retiene ninguna: <b>para el empeoramiento funcional la proteómica no añadió valor</b>.</p>
 </div></div>
 
-<div class="step sec" data-n="9"><div class="card">
-<span class="tag">Análisis longitudinal</span>
-<h3>Función pulmonar: cohorte de 520 pacientes</h3>
-<p class="flow">Progressive_ILA → firma proteómica → deterioro de la función pulmonar</p>
-<ul>
-<li>Selección de pacientes con medidas basales y de seguimiento suficientes (520).</li>
-<li>Correlación de Spearman de cada proteína con ΔFVC y ΔDLCO, con corrección FDR.</li>
-<li>Foco en PTX3, POSTN, GDF15, SFTPD, WFDC2 y VCAM1.</li>
-<li>Comparación de modelos: clínica sola, biomarcadores solos y clínica + biomarcadores (LASSO / elastic net).</li>
-</ul>
-</div></div>
-
-<div class="step" data-n="10"><div class="card">
+<div class="step" data-n="8"><div class="card">
 <span class="tag">Biología</span>
 <h3>Plausibilidad en la literatura</h3>
 <div class="scroll"><table>
