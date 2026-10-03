@@ -6,7 +6,7 @@
 **Team Members:** David Lázaro, Jan Jardi, ZhiPeng Pei, Elayne Valverde
 
 ## Descripción del Proyecto
-En este proyecto analizamos un panel de **2.944 proteínas séricas NPX** en una cohorte de **1.000 pacientes** para identificar una firma proteómica capaz de distinguir pacientes con **Progressive_ILA** de pacientes con ILA no progresiva.
+En este proyecto analizamos un panel de **2.944 proteínas séricas NPX** en una cohorte de **1.000 pacientes** para identificar una firma proteómica que nos permita predecir que pacientes con ILA no progresiva evolucionarán a **progressive_ILA** y/o **EPID**.
 
 ```text
 Control de calidad
