@@ -1,15 +1,97 @@
 # Respira Hackathon 2026 — Biomarcadores de progresión en fibrosis pulmonar
+
+## Identificación de una firma proteómica sérica asociada a Progressive_ILA
+
 **Team Name:** yukiyuk  
 **Team Members:** David Lázaro, Jan Jardi, ZhiPeng Pei, Elayne Valverde
 
 ## Descripción del Proyecto
-El objetivo principal de este proyecto es identificar una **firma molecular sencilla** basada en proteómica que permita detectar a los pacientes con anomalías pulmonares intersticiales (ILA) en riesgo de progresar hacia la fibrosis pulmonar idiopática (FPI).
+En este proyecto analizamos un panel de **2.944 proteínas séricas NPX** en una cohorte de **1.000 pacientes** para identificar una firma proteómica capaz de distinguir pacientes con **Progressive_ILA** de pacientes con ILA no progresiva.
 
-## Metodología y Flujo de Análisis (en R)
+```text
+Control de calidad
+        ↓
+Caracterización de la cohorte
+        ↓
+Cribado proteómico + Elastic Net
+        ↓
+Estabilidad de la firma
+        ↓
+Evaluación en cohorte reservada
+        ↓
+Comparación con variables clínicas
 
- 
+## Flujo Completo del Proyecto
+
+                    DATASET
+                       │
+                       ▼
+             ┌───────────────────┐
+             │ CONTROL DE CALIDAD│
+             └─────────┬─────────┘
+                       │
+                       ▼
+                 2.944 proteínas
+                       │
+                       ▼
+             ┌───────────────────┐
+             │ COHORTE ILA       │
+             │ n = 650           │
+             └─────────┬─────────┘
+                       │
+             ┌─────────┴─────────┐
+             ▼                   ▼
+   Análisis secundario      MODELO PRINCIPAL
+   empeoramiento funcional  Progressive_ILA
+             │                   │
+             ▼                   ▼
+           LASSO          Cribado ajustado
+             │                   │
+             ▼                   ▼
+        8 proteínas         Elastic Net
+                                 │
+                                 ▼
+                           14 proteínas
+                                 │
+                                 ▼
+                          50 remuestreos
+                                 │
+                                 ▼
+                            5 proteínas
+                                 │
+                                 ▼
+                        PTX3 · POSTN · GDF15
+                           SFTPD · WFDC2
+                                 │
+                                 ▼
+                             AUC = 0,793
+                                 │
+                                 ▼
+                          + clínica basal
+                                 │
+                                 ▼
+                             AUC = 0,959
 
 ## Estructura del Repositorio
-- README.md -> Información general del proyecto, equipo y metodología.
-- 
 
+Respira_Hackaton_26/
+│
+├── README.md
+│
+├── data/
+│   └── reto_fibrosis_pulmonar_dataset_participantes.tsv
+│
+├── scripts/
+│   ├── control_de_calidad.R
+│   ├── comprobar_delta.R
+|   ├── comprobar_correlaciones.R
+|   ├── 
+|   ├── guia_comandos_exploracion_fibrosis.html
+│
+├── results/
+│   ├── QC_missingness_proteinas.tsv
+│   ├── datos_proteomica_QC.tsv
+|   ├── 
+│
+└── conclussion/
+    └── Grupo03_HKfibrosis_expo.pptx
