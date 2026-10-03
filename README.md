@@ -75,7 +75,7 @@ Comparación con variables clínicas
 ```
 
 ## Estructura del Repositorio
-
+```text
 Respira_Hackaton_26/
 │
 ├── README.md
@@ -97,3 +97,4 @@ Respira_Hackaton_26/
 │
 └── conclussion/
     └── Grupo03_HKfibrosis_expo.pptx
+```
