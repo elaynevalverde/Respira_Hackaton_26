@@ -87,14 +87,33 @@ Respira_Hackaton_26/
 │   ├── control_de_calidad.R
 │   ├── comprobar_delta.R
 |   ├── comprobar_correlaciones.R
-|   ├── 
+|   ├── lanzar_correlaciones.sh
+|   ├── progresion_funcional.R
+|   ├── lanzar_progresion_funcional.sh
+|   ├── correlaciones_spearman.R
+|   ├── preparar_ila.R
 |   ├── guia_comandos_exploracion_fibrosis.html
+|   |
+|   ├── modelos_lasso
+|   ├── modelos_clinicos
+|   ├── modelos_combinados
+|   ├── modelo_progresiva
+|   └── analisis_variacion/control_calidad
 │
 ├── results/
 │   ├── QC_missingness_proteinas.tsv
-│   ├── datos_proteomica_QC.tsv
-|   ├── 
+│   └── datos_proteomica_QC.tsv
 │
 └── conclussion/
     └── Grupo03_HKfibrosis_expo.pptx
 ```
+## Firma candidata
+
+PTX3, POSTN, GDF15, SFTPD y WFDC2.
+
+- AUC de la firma: 0,793.
+- AUC clínica basal: 0,940.
+- AUC clínica basal + firma: 0,959.
+- Cambio de AUC: 0,019; IC 95 % bootstrap: 0,002 a 0,039.
+
+La firma requiere validación externa antes de uso clínico.
