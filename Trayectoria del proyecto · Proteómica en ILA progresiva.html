@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trayectoria del proyecto · Proteómica en ILA progresiva</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1d2433;--mut:#5e677a;--line:#e3dfd5;--acc:#0f766e;--acc2:#c2410c;--soft:#e6f2f0;--warn:#fff4e5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--card:#1a212c;--ink:#e8ecf3;--mut:#9aa5b8;--line:#2b3445;--acc:#2dd4bf;--acc2:#fb923c;--soft:#12302d;--warn:#33261a}}
+:root[data-theme="dark"]{--bg:#12161d;--card:#1a212c;--ink:#e8ecf3;--mut:#9aa5b8;--line:#2b3445;--acc:#2dd4bf;--acc2:#fb923c;--soft:#12302d;--warn:#33261a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+.w{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.15;margin:.2em 0 .3em}
+h2{font-family:system-ui,sans-serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:0 0 6px}
+h3{margin:0 0 8px;font-size:1.25rem}
+.sub{color:var(--mut);max-width:60ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0 8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-size:1.7rem;color:var(--acc);font-family:system-ui,sans-serif}
+.kpi span{font-size:.82rem;color:var(--mut);font-family:system-ui,sans-serif}
+.tl{position:relative;margin:34px 0 0;padding-left:34px;border-left:2px solid var(--line);margin-left:12px}
+.step{position:relative;margin-bottom:26px}
+.step:before{content:attr(data-n);position:absolute;left:-52px;top:0;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font:700 .95rem system-ui,sans-serif;display:flex;align-items:center;justify-content:center;border:3px solid var(--bg)}
+.step.sec:before{background:var(--acc2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card p{margin:.4em 0}
+.tag{display:inline-block;font:600 .72rem system-ui,sans-serif;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--acc);margin-bottom:6px}
+.sec .tag{background:var(--warn);color:var(--acc2)}
+ul{margin:.4em 0;padding-left:1.2em}
+li{margin:.2em 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:.88rem system-ui,sans-serif;min-width:420px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.bars{margin:10px 0;font-family:system-ui,sans-serif;font-size:.85rem}
+.bar{display:grid;grid-template-columns:150px 1fr 44px;gap:8px;align-items:center;margin:6px 0}
+.bar i{display:block;height:16px;border-radius:5px;background:var(--acc)}
+.bar i.o{background:var(--acc2)}
+.bar i.g{background:var(--mut)}
+.track{background:var(--line);border-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font:700 .95rem system-ui,sans-serif;padding:7px 14px;border-radius:99px;background:var(--acc);color:#fff}
+.lim{background:var(--warn);border:1px solid var(--acc2);border-radius:14px;padding:16px 18px;margin-top:10px}
+.lim h3{color:var(--acc2)}
+.flow{font:.9rem system-ui,sans-serif;color:var(--mut)}
+footer{margin-top:30px;color:var(--mut);font:.8rem system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="w">
+<h2>Hackathon · Fibrosis pulmonar</h2>
+<h1>Trayectoria del proyecto: de 2.944 proteínas a una firma de 5</h1>
+<p class="sub">Cómo pasamos de una cohorte de 1.000 pacientes a una firma proteómica sérica candidata para identificar ILA progresiva, y cómo la complementamos con el análisis de la función pulmonar.</p>
+
+<div class="kpis">
+<div class="kpi"><b>1.000</b><span>pacientes</span></div>
+<div class="kpi"><b>2.944</b><span>proteínas NPX</span></div>
+<div class="kpi"><b>650</b><span>pacientes con ILA</span></div>
+<div class="kpi"><b>5</b><span>proteínas en la firma</span></div>
+<div class="kpi"><b>0,959</b><span>AUC clínica + firma</span></div>
+</div>
+
+<div class="tl">
+
+<div class="step" data-n="1"><div class="card">
+<span class="tag">Datos y calidad</span>
+<h3>Cohorte y control de calidad</h3>
+<p>150 Healthy_control · 200 Non_stable_fibrotic_ILA · 150 Stable_fibrotic_ILA · 300 Progressive_ILA · 200 Established_ILD.</p>
+<ul>
+<li>Diccionario y dataset coinciden; ninguna proteína constante.</li>
+<li>Sin ausentes en variables clínicas. Ausencia proteica global 1,99 % (máx. 3,7 % por proteína): proteínas bajo el límite de detección, no ceros.</li>
+<li>Seguimiento: visita 2 en los 1.000 (media 1,15 años); visita 3 en 834 (media 2,29 años).</li>
+</ul>
+</div></div>
+
+<div class="step" data-n="2"><div class="card">
+<span class="tag">Preprocesado</span>
+<h3>Redundancia: no hay proteínas que eliminar</h3>
+<p>De 4.332.096 parejas, ninguna alcanzó |ρ| ≥ 0,90; la máxima fue 0,244. Se mantuvieron las 2.944 proteínas y la reducción se delegó en el modelo penalizado.</p>
+</div></div>
+
+<div class="step" data-n="3"><div class="card">
+<span class="tag">Modelo principal</span>
+<h3>Objetivo: identificar Progressive_ILA</h3>
+<p><b>y = 1</b> Progressive_ILA (300) · <b>y = 0</b> Non_stable + Stable ILA (350). Solo proteínas basales; sin variables de seguimiento ni clinic_group.</p>
+<p>Desarrollo 520 (240 / 280) · Evaluación reservada 130 (60 / 70).</p>
+</div></div>
+
+<div class="step" data-n="4"><div class="card">
+<span class="tag">Cribado</span>
+<h3>Asociaciones ajustadas por edad, sexo y tabaco</h3>
+<p>Cinco proteínas con FDR &lt; 0,05:</p>
+<div class="chips"><span class="chip" style="background:var(--mut)">SFTPB</span><span class="chip" style="background:var(--mut)">GDF15</span><span class="chip" style="background:var(--mut)">VCAM1</span><span class="chip" style="background:var(--mut)">AREG</span><span class="chip" style="background:var(--mut)">SFTPD</span></div>
+<p>Cribado descriptivo: una proteína no significativa por sí sola puede aportar en combinación.</p>
+</div></div>
+
+<div class="step" data-n="5"><div class="card">
+<span class="tag">Modelado</span>
+<h3>Elastic net</h3>
+<p>AUC en validación cruzada según alpha:</p>
+<div class="bars">
+<div class="bar"><span>α = 1,00 (LASSO)</span><div class="track"><i style="width:80.7%"></i></div><b>0,807</b></div>
+<div class="bar"><span>α = 0,75</span><div class="track"><i style="width:80.9%"></i></div><b>0,809</b></div>
+<div class="bar"><span>α = 0,50</span><div class="track"><i style="width:81.7%"></i></div><b>0,817</b></div>
+<div class="bar"><span>α = 0,25 ✓</span><div class="track"><i class="o" style="width:82.2%"></i></div><b>0,822</b></div>
+</div>
+<p>Con α = 0,25 se retuvieron <b>14 proteínas</b>; AUC en evaluación reservada <b>0,866</b>.</p>
+</div></div>
+
+<div class="step" data-n="6"><div class="card">
+<span class="tag">Estabilidad</span>
+<h3>50 remuestreos → firma candidata</h3>
+<p>Cinco proteínas seleccionadas en 50/50 remuestreos (100 %):</p>
+<div class="chips"><span class="chip">PTX3</span><span class="chip">POSTN</span><span class="chip">GDF15</span><span class="chip">SFTPD</span><span class="chip">WFDC2</span></div>
+<p>La firma simple de 5 proteínas alcanza AUC <b>0,793</b> en los 130 reservados: la firma realista, cinco y no catorce.</p>
+</div></div>
+
+<div class="step" data-n="7"><div class="card">
+<span class="tag">Valor añadido</span>
+<h3>¿Aporta algo sobre la clínica basal?</h3>
+<div class="bars">
+<div class="bar"><span>Firma 5 proteínas</span><div class="track"><i class="g" style="width:79.3%"></i></div><b>0,793</b></div>
+<div class="bar"><span>Clínica basal</span><div class="track"><i class="g" style="width:94%"></i></div><b>0,940</b></div>
+<div class="bar"><span>Clínica + firma</span><div class="track"><i class="o" style="width:95.9%"></i></div><b>0,959</b></div>
+</div>
+<p>ΔAUC = <b>0,019</b> (IC 95 % bootstrap 0,002–0,039); mejora positiva en el 98,4 % de los remuestreos.</p>
+</div></div>
+
+<div class="step sec" data-n="8"><div class="card">
+<span class="tag">Análisis complementario</span>
+<h3>Empeoramiento funcional (FVC y DLCO)</h3>
+<p><b>Definición:</b> ΔFVC ≤ −5 <i>o</i> ΔDLCO ≤ −10. ΔFVC usa la última FVC disponible (visita 3, o visita 2 en 166 pacientes); ΔDLCO = DLCO v2 − basal. ΔFVC se verificó contra las mediciones originales en los 1.000 pacientes.</p>
+<p>En los 650 con ILA: <b>435</b> con empeoramiento y <b>215</b> sin él.</p>
+<div class="scroll"><table>
+<tr><th>Grupo ILA</th><th>Con empeoramiento</th></tr>
+<tr><td>Non_stable_fibrotic_ILA</td><td>78/200 (39,0 %)</td></tr>
+<tr><td>Stable_fibrotic_ILA</td><td>79/150 (52,7 %)</td></tr>
+<tr><td>Progressive_ILA</td><td>278/300 (92,7 %)</td></tr>
+</table></div>
+<p>Con la etiqueta funcional, LASSO sobre 2.944 proteínas seleccionó 8 (LINC375P, FGA299A, KIAA1551, PTX3, GDF15, WFDC2, SFTPB, VCAM1) con AUC de 0,607 reservada (CV 0,657). La clínica basal logra 0,755 y al añadir proteínas no se retiene ninguna: <b>para el empeoramiento funcional la proteómica no añadió valor</b>.</p>
+</div></div>
+
+<div class="step sec" data-n="9"><div class="card">
+<span class="tag">Análisis longitudinal</span>
+<h3>Función pulmonar: cohorte de 520 pacientes</h3>
+<p class="flow">Progressive_ILA → firma proteómica → deterioro de la función pulmonar</p>
+<ul>
+<li>Selección de pacientes con medidas basales y de seguimiento suficientes (520).</li>
+<li>Correlación de Spearman de cada proteína con ΔFVC y ΔDLCO, con corrección FDR.</li>
+<li>Foco en PTX3, POSTN, GDF15, SFTPD, WFDC2 y VCAM1.</li>
+<li>Comparación de modelos: clínica sola, biomarcadores solos y clínica + biomarcadores (LASSO / elastic net).</li>
+</ul>
+</div></div>
+
+<div class="step" data-n="10"><div class="card">
+<span class="tag">Biología</span>
+<h3>Plausibilidad en la literatura</h3>
+<div class="scroll"><table>
+<tr><th>Proteína</th><th>Apoyo</th><th>Alcance</th></tr>
+<tr><td>GDF15</td><td>Seleccionada en modelo validado de ILA</td><td>Directo en ILA</td></tr>
+<tr><td>WFDC2</td><td>Asociada a progresión de ILA en dos cohortes</td><td>Directo en ILA</td></tr>
+<tr><td>SFTPD</td><td>Meta-análisis de 41 estudios: asociada a progresión</td><td>ILD (heterogéneo)</td></tr>
+<tr><td>PTX3</td><td>Gravedad y resultados adversos en PF-ILD</td><td>Indirecto</td></tr>
+<tr><td>POSTN</td><td>Deterioro funcional y mortalidad en FPI</td><td>Indirecto</td></tr>
+</table></div>
+<p>SFTPB tiene apoyo en ILA; VCAM1 en SSc-ILD (indirecto). No se encontró apoyo directo para LINC375P, FGA299A ni KIAA1551.</p>
+</div></div>
+
+</div>
+
+<div class="lim">
+<h3>Conclusión y limitación</h3>
+<p>Identificamos una firma proteómica sérica basal de cinco proteínas (PTX3, POSTN, GDF15, SFTPD y WFDC2) para distinguir ILA progresiva de no progresiva. Fue estable en 50 remuestreos, alcanzó AUC 0,793 en 130 pacientes reservados y elevó la AUC clínica de 0,940 a 0,959.</p>
+<p><b>Es una validación interna</b> con una cohorte reservada del mismo dataset. La literatura da coherencia biológica, pero no valida la firma completa: se necesita una cohorte externa antes de cualquier uso clínico.</p>
+</div>
+<footer>Elaborado a partir de DATOS.pdf y Notebook.pdf.</footer>
+</div>
+</body>
+</html>
